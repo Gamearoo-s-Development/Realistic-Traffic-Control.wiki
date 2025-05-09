@@ -1,4 +1,4 @@
-<img src="https://media.forgecdn.net/avatars/thumbnails/884/125/64/64/638318004611354849.png" width=450>
+<img src="https://github.com/Gamearoo-s-Development/Realistic-Traffic-Control/blob/main/src/main/resources/assets/logo.png" width=450>
 
 ***
 **Links**
