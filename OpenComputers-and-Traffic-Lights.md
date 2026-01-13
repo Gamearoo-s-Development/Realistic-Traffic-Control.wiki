@@ -1,33 +1,46 @@
-As of Traffic Control 1.0.0, four new OpenComputers cards are available when you have OpenComputers installed. The purpose of these cards is to control traffic lights remotely and without the need of a traffic light control box. These cards are the `Traffic Control Cards` with Tiers 1-3 as well as a Creative card.
+Realistic Traffic Control provides OpenComputers integration via the `traffic_light_card` component (Traffic Light Card item), allowing you to control paired traffic lights remotely.
 
 # Tier Limits
-Each tier has a limit on how many traffic light frames you can load onto a card. By default, these limits are:
+Each tier has a limit on how many traffic lights you can pair to a card. By default, these limits are:
 
 | Tier | Max Slots |
 |------|-----------|
-| 1    | 16        |
+| 1    | 20        |
 | 2    | 144       |
 | 3    | 384       |
 | Creative | 2,147,483,647 |
 
-These slot limits are configurable in Traffic Control's config file.
+These slot limits are configurable in the mod config (`trafficLightCardT1Capacity`, `trafficLightCardT2Capacity`, `trafficLightCardT3Capacity`).
 
-# Adding/Removing Traffic Lights
-To add traffic lights to your card, simply hold the card in your hand and right click the traffic light you want to add. You will receive a chat message when you have successfully added a traffic light. To remove a traffic light, right click the traffic again with the card in hand and you will receive a chat message that you have removed the traffic light.
+# Adding/Removing Traffic Lights and Sensors
+To add/remove a traffic light, hold the card and right click the traffic light.
+
+This card can also pair traffic sensors by right clicking the sensor block with the card.
 
 # OpenComputers Methods
-Once you have added all of your traffic lights to your card, place the card in the appropriate slot within the computer. You will be able to access it from the `components` api by the name `traffic_light_card` or by it's UUID assigned by OpenComputers. These are the following callbacks:
+Once you have added all of your traffic lights to your card, place the card in the appropriate slot within the computer. You will be able to access it from the `components` API by the name `traffic_light_card` or by its UUID assigned by OpenComputers. These are the following callbacks:
 
 | Method Name      | Return Type | Description | Uses Power |
 |------------------|-------------|-------------|------------|
-| `listBlockIDs()` | `array` of block position IDs | Gets a list of paired block positions as `long` IDs | false |
-| `listBlockPos()` | `array` of block position `array`s (x,y,z accordingly) | Gets a list of paired block positions as `array` (x,y,z) values | false |
-| `states`         | `table` | Available states and their internal value. Called like a property, not a method. | false |
-| `setState(x:int, y:int, z:int, state:string, active:boolean, flash:boolean)` OR <br /> `setState(id:long, state:string, active:boolean, flash:boolean)` | `success:boolean[, errorMessage:string]` | Sets the given state on the given traffic light. | true |
-| `clearStates(x:int, y:int, z:int)` OR <br /> `clearStates(id:long)` | `success:boolean[, errorMessage:string]` | Clears all active states of the traffic light | true |
-| `getStates(x:int, y:int, z:int)` OR <br /> `getStates(id:long)` | `success:boolean[, errorMessage:string]` OR <br /> ``success:boolean[, states:table]` | Gets a table of all providable states (as described in the `states` property). The key of the table is the state, and the value is another table where the keys are `active` and `flash`, referring to states set in the `setState` method | true |
-| `isSensorTripped(x,y,z,height,width,length)` | `bool` | `if a paired sensor is tripped` | false |
-| `listSensors()` | `array` | `Lists the paired sensors` | false |
+| `listBlockIDs()` | `array` of `long` | Gets a list of paired traffic light positions as `long` IDs | false |
+| `listBlockPos()` | `array` of `{x,y,z}` arrays | Gets a list of paired traffic light positions as coordinates | false |
+| `states`         | `table` | Available bulb/state names. Called like a property, not a method. | false |
+| `setState(x:int, y:int, z:int, state:string, active:boolean, flash:boolean)` OR <br /> `setState(id:long, state:string, active:boolean, flash:boolean)` | `success:boolean[, errorMessage:string]` | Sets a bulb state on a paired traffic light. | true |
+| `clearStates(x:int, y:int, z:int)` OR <br /> `clearStates(id:long)` | `success:boolean[, errorMessage:string]` | Clears all active states of the traffic light. | true |
+| `getStates(x:int, y:int, z:int)` OR <br /> `getStates(id:long)` | `success:boolean[, errorMessageOrStates:table]` | Returns a table where the key is the state and the value contains `active` and `flash`. | true |
+| `pairSensor(x:int, y:int, z:int)` OR <br /> `pairSensor(id:long)` | `success:boolean, message:string` | Pairs/unpairs a traffic sensor to this card (max 8 from OC). | false |
+| `listSensors()` | `array` of `{x,y,z}` arrays | Lists paired sensors. | false |
+| `isSensorTripped(x:int, y:int, z:int[, width:int[, height:int[, length:int]]])` OR <br /> `isSensorTripped(id:long[, width:int[, height:int[, length:int]]])` | `boolean` | Returns whether a sensor volume is currently tripped. Defaults: `width=-1`, `height=sensorScanHeight`, `length=1`. | false |
+| `pairPedButton(x:int, y:int, z:int)` OR <br /> `pairPedButton(id:long)` | `success:boolean, message:string` | Pairs/unpairs a pedestrian button to this card (max 8 from OC). | false |
+| `listPedButtons()` | `array` of `{x,y,z}` arrays | Lists paired pedestrian buttons. | false |
+| `pressPedButton(x:int, y:int, z:int)` OR <br /> `pressPedButton(id:long)` | `success:boolean, message:string` | Triggers a paired pedestrian button as if it was pressed. | true |
+| `changeBulb(x:int, y:int, z:int, oldBulb:string, newBulb:string)` OR <br /> `changeBulb(id:long, oldBulb:string, newBulb:string)` | `success:boolean, message:string` | Replaces a bulb type on a paired traffic light (advanced use). | true |
 
 ## Power Usage
-Note that some methods use power. The amount of power used is configurable in Traffic Control's config file. This value multiplied by the distance the traffic light is away from the computer will be the amount of RF used for the call. The default value is `0.01`, or 1RF/100 blocks.
+Note that some methods use power. The amount of power used is configurable in the mod config via `trafficLightCardDrawPerBlock`.
+
+Currently, energy draw is calculated using the *squared* distance between the computer and the traffic light:
+
+$$\text{draw} = \text{trafficLightCardDrawPerBlock} \times \text{distance}^2$$
+
+Default `trafficLightCardDrawPerBlock` is `0.01`.
