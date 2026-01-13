@@ -1,115 +1,92 @@
-# `traffic_light_card` Peripheral API
+# `traffic_light_card` Peripheral API (ComputerCraft)
 
-The `traffic_light_card` is a ComputerCraft peripheral provided by the Realistic Traffic Control mod. It allows connected computers to control and inspect traffic lights.
+The `traffic_light_card` is a ComputerCraft peripheral provided by Realistic Traffic Control. It’s exposed by the Traffic Light Control Box when a card is installed.
 
-## Type
-
-```lua
-peripheral.getType("side") --> "traffic_light_card"
-```
-
-## Available Methods
-
----
-
-### 1. `listBlockPos()`
-
-Returns the position of the control box this card is attached to.
-
-#### Usage
+## Finding and wrapping the peripheral
 
 ```lua
-local pos = peripheral.call("traffic_light_card", "listBlockPos")
+-- Replace "left" with whatever side your wired modem/peripheral is on.
+print(peripheral.getType("left")) --> "traffic_light_card"
+
+local card = peripheral.wrap("left")
 ```
 
-#### Example Output
+## Available methods
+
+### `listBlockPos()`
+Returns the position of the control box this peripheral belongs to.
 
 ```lua
-"BlockPos{x=123, y=64, z=456}"
+local pos = card.listBlockPos()
+print(pos) -- "BlockPos{x=123, y=64, z=456}"
 ```
 
----
-
-### 2. `listTrafficLights()`
-
-Returns a list of all connected traffic lights (both NS and WE directions).
-
-#### Usage
+### `listTrafficLights()`
+Returns a list of all traffic lights connected to the control box (both NS and WE).
 
 ```lua
-local lights = peripheral.call("traffic_light_card", "listTrafficLights")
+local lights = card.listTrafficLights()
+-- Example: { "BlockPos{x=124, y=64, z=456}", "BlockPos{x=125, y=64, z=457}" }
 ```
 
-#### Example Output
+### `listBulbTypes(posString)`
+Returns the bulb types present on the traffic light at `posString`.
 
 ```lua
-{
-  "BlockPos{x=124, y=64, z=456}",
-  "BlockPos{x=125, y=64, z=457}"
-}
+local bulbs = card.listBulbTypes(lights[1])
+-- Example: { "Red", "Yellow", "Green", "GreenArrowLeft" }
 ```
 
----
+### `setTrafficLightState(posString, bulbType, on, flash)`
+Sets a bulb state on the traffic light at `posString`.
 
-### 3. `setTrafficLightState(posString, bulbType, on, flash)`
-
-Sets the state of a specific bulb on a traffic light.
-
-#### Parameters
-- `posString`: A string like `"BlockPos{x=124, y=64, z=456}"`
-- `bulbType`: A string, e.g. `"Red"`, `"GreenArrowLeft"`
-- `on`: `true` to turn it on, `false` to turn it off
-- `flash`: `true` to enable flashing
-
-#### Usage
+- `posString`: use a value returned from `listTrafficLights()` (e.g. `"BlockPos{x=..., y=..., z=...}"`)
+- `bulbType`: must match an enum name exactly (e.g. `"Red"`, `"GreenArrowLeft"`, `"DontCross"`)
+- `on`: boolean
+- `flash`: boolean
 
 ```lua
-peripheral.call("traffic_light_card", "setTrafficLightState", "BlockPos{x=124, y=64, z=456}", "Red", true, false)
+local ok, err = card.setTrafficLightState(lights[1], "Red", true, false)
+if not ok then print(err) end
 ```
 
-#### Returns
+Returns:
 
 ```lua
 true
 -- or
-false, "error message"
+false, "reason"
 ```
 
----
-
-### 4. `clearTrafficLightState(posString)`
-
+### `clearTrafficLightState(posString)`
 Turns off all bulbs on the specified traffic light.
 
-#### Usage
-
 ```lua
-peripheral.call("traffic_light_card", "clearTrafficLightState", "BlockPos{x=124, y=64, z=456}")
+card.clearTrafficLightState(lights[1])
 ```
 
-#### Returns
+Returns `true` or `false`.
+
+## Pedestrian queue helpers
+
+### `queueNorthSouthPed()` / `queueWestEastPed()`
+Queues a pedestrian phase on the control box.
 
 ```lua
-true
--- or
-false
+card.queueNorthSouthPed()
 ```
 
----
-
-### 5. `listBulbTypes(posString)`
-
-Returns a list of bulb types available on the traffic light at the given position.
-
-#### Usage
+### `isNorthSouthPedQueued()` / `isWestEastPedQueued()`
+Returns whether a pedestrian phase is currently queued.
 
 ```lua
-local bulbs = peripheral.call("traffic_light_card", "listBulbTypes", "BlockPos{x=124, y=64, z=456}")
+print(card.isNorthSouthPedQueued())
 ```
 
-#### Example Output
+### `listPedButtons()`
+Returns two arrays of paired pedestrian button positions: North/South first, then West/East.
 
 ```lua
-{ "Red", "Green", "GreenArrowLeft", "YellowArrowLeft" }
+local nsButtons, weButtons = card.listPedButtons()
 ```
 
