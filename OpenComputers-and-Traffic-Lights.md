@@ -44,3 +44,7 @@ Currently, energy draw is calculated using the *squared* distance between the co
 $$\text{draw} = \text{trafficLightCardDrawPerBlock} \times \text{distance}^2$$
 
 Default `trafficLightCardDrawPerBlock` is `0.01`.
+
+## Examples
+
+Copy-paste scripts: [OC-Examples](OC-Examples)

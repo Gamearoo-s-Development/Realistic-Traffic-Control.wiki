@@ -90,3 +90,7 @@ Returns two arrays of paired pedestrian button positions: North/South first, the
 local nsButtons, weButtons = card.listPedButtons()
 ```
 
+## Examples
+
+Copy-paste scripts: [CC-Examples](CC-Examples)
+

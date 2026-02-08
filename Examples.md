@@ -1,5 +1,10 @@
 # Examples
 
+More scripts:
+
+- ComputerCraft: [CC-Examples](CC-Examples)
+- OpenComputers: [OC-Examples](OC-Examples)
+
 ## ComputerCraft: all-red then green
 
 ```lua

@@ -20,7 +20,9 @@ These are the placeable traffic light blocks. Most traffic light variants are bu
 - `traffic_light_control_box`
   - Central controller block.
   - Opens a GUI when right-clicked.
+  - GUI options: [Traffic-Light-Control-Box](Traffic-Light-Control-Box)
   - Exposes ComputerCraft peripheral `traffic_light_card` when CC is present (see [ComputerCraft-Docs](ComputerCraft-Docs)).
+  - Example scripts: [CC-Examples](CC-Examples), [OC-Examples](OC-Examples)
 
 ### Sensors + pedestrian
 

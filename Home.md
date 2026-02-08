@@ -25,6 +25,10 @@
 
 [Examples](Examples)
 
+[ComputerCraft Examples](CC-Examples)
+
+[OpenComputers Examples](OC-Examples)
+
 [Automation Cookbook](Automation-Cookbook)
 
 [FAQ](FAQ)
