@@ -13,6 +13,8 @@
 
 [Blocks and Items](Blocks-and-Items)
 
+[Traffic Light Control Box Options](Traffic-Light-Control-Box)
+
 [Sensors Guide](Sensors-Guide)
 
 [Server Admin Guide](Server-Admin-Guide)
