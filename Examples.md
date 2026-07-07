@@ -34,6 +34,19 @@ card.queueNorthSouthPed()
 print("Queued NS ped")
 ```
 
+## OpenComputers: set red on one approach direction
+
+```lua
+local component = require("component")
+local card = component.traffic_light_card
+
+local ok, err = card.clearStatesForDirection("north")
+if not ok then error(err) end
+
+ok, err = card.setStateForDirection("north", "Red", true, false)
+if not ok then error(err) end
+```
+
 ## OpenComputers: set a state on first paired light
 
 ```lua

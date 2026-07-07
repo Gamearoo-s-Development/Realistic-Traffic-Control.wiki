@@ -34,6 +34,7 @@ Automatic Mode is used when the control box has **traffic sensors and/or pedestr
 - The controller automatically alternates between **N/S** and **E/W** right-of-way.
 - The **Direction** buttons (`N/S` and `W/E`) choose which set of timings you are editing.
   - Several timing fields are stored separately for **N/S** vs **E/W**.
+- Click **Advanced** to open per-approach movement settings and system toggles (night flash, split direction, HAWK, etc.).
 
 ## Automatic Mode timing fields
 
@@ -85,11 +86,59 @@ Label in GUI: `Left Arrow Min (0 = always use Max; otherwise used if no sensors 
 - Duration used for right-turn arrow handling.
 - Typically relevant when right-turn demand exists (for example, via right-turn sensors), and/or when split-direction logic is allowing a perpendicular right turn.
 
-## Automatic Mode toggles (right side)
+## Advanced Options
 
-These are the on/off buttons on the right side of the Automatic Mode GUI.
+Open **Advanced** from Automatic Mode to configure per-approach movements and system-wide behavior.
 
-### Night Flash
+### Per-approach movement settings
+
+Select an approach (`N`, `S`, `E`, or `W`), then configure that approach independently.
+
+#### Movement enabled (Straight / Left / Right)
+
+Toggle whether each movement type is served for the selected approach.
+
+- **ON**: the controller may run that movement during normal operation.
+- **OFF**: that movement is disabled for the approach.
+
+When a movement is **OFF**:
+
+- Sensor demand for that movement is ignored.
+- The controller applies the matching **Idle if OFF** state instead of cycling that movement.
+
+Examples:
+
+- **Right-only** approach: enable **Right** only, disable **Straight** and **Left**.
+- **Straight + left only**: enable **Straight** and **Left**, disable **Right**.
+
+#### Idle if OFF (Straight / Left / Right)
+
+Controls what bulbs show when a movement is disabled.
+
+- **Red**: hold that movement red (default).
+- **Green**: hold that movement green even while disabled.
+
+Use **Idle Green** for movements that should stay permissive while the controller is not actively serving them (for example, a free-flowing right turn).
+
+#### FYA (Left / Right)
+
+Per-turn flashing yellow arrow (FYA) behavior. Click to cycle modes:
+
+| Mode | Label | Behavior |
+|------|-------|----------|
+| **Off** | `Off` | Protected turn only (no permissive flashing yellow arrow). |
+| **On** | `On` | Permissive flashing-yellow arrows whenever controller logic allows. |
+| **Night** | `Night` | Permissive FYA only during the night-flash window; steady red outside night. |
+
+At daybreak, approaches using **Night** FYA run a short solid-yellow transition (based on **Yellow Time**) before holding red, instead of cutting abruptly from flash to red.
+
+> **Note:** Older worlds that used the global **FYA Night Only** toggle are migrated to per-approach FYA settings automatically.
+
+### System options
+
+These toggles are in the **System Options** column of Advanced Options.
+
+#### Night Flash
 
 - When **ON**, the controller enters a night-flash state during the configured in-game night window.
 - In night flash, one axis flashes **yellow** and the other flashes **red**.
@@ -99,7 +148,7 @@ In 1.12.2, the default night-flash window is:
 - Start: `13000` (about **7 PM**)
 - End: `0` (about **5 AM**)
 
-### Main Street: North
+#### Main Street: North
 
 This selects which axis is treated as the “main street”.
 
@@ -111,17 +160,17 @@ Effects:
 - **Night Flash**: main street flashes yellow; cross street flashes red.
 - **HAWK**: the HAWK sequence runs on the main street axis.
 
-### HAWK
+#### HAWK
 
 - Enables the **HAWK beacon** style sequence (flashing yellow → solid yellow → solid red → flashing red) tied to pedestrian activity.
 - Uses **Cross Time** and **Cross Warning Time** as the solid-red and flashing-red portions of the pedestrian stop.
 
-### Split Dir
+#### Split Dir
 
 - Enables **split-direction operation** within an axis.
 - When enabled (and the axis is allowed), the controller can serve only **one approach direction at a time** (example: serve **northbound** separately from **southbound**) based on demand.
 
-### Split NS / Split EW
+#### Split NS / Split EW
 
 These only matter if **Split Dir** is ON.
 
@@ -130,7 +179,7 @@ These only matter if **Split Dir** is ON.
 
 If an axis split toggle is OFF, that axis behaves normally (both directions together) even if Split Dir is ON.
 
-### N / S / E / W
+#### N / S / E / W
 
 Per-approach enable toggles.
 
@@ -142,14 +191,11 @@ Notes:
 - Sensor demand coming from disabled approaches is ignored.
 - This is useful for **T-intersections** or intersections where one approach is not built.
 
-### FYA Night Only
+## Approach facing (traffic lights)
 
-Controls flashing yellow arrow (FYA) behavior:
+The control box groups paired lights by **approach direction** (`north`, `south`, `east`, `west`).
 
-- **OFF**: permissive flashing-yellow arrows can be used whenever the controller logic allows.
-- **ON**: flashing-yellow-arrow behavior is limited to the night-flash window; outside of night, turn arrows are held red.
-
-The controller also performs a short transition at daybreak to avoid abruptly cutting from permissive flashing to steady red.
+Set approach facing when building a frame, or cycle it on placed lights with **sneak + screwdriver**. Full details: [Traffic-Light-Frames](Traffic-Light-Frames)
 
 ## Related pages
 

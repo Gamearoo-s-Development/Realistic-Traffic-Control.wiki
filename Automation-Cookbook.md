@@ -22,7 +22,15 @@ For API details, see:
 Many bulbs support a `flash` flag.
 
 - ComputerCraft: `setTrafficLightState(pos, bulb, on, flash)`
-- OpenComputers: `setState(..., state, active, flash)`
+- OpenComputers: `setState(..., state, active, flash)` or `setStateForDirection(direction, state, active, flash)`
+
+### Pattern: Control by approach direction (OC)
+
+When your card has multiple signal heads per approach, use the direction-based API instead of looping every light ID:
+
+- `listDirections()` — discover which approaches have paired lights
+- `setStateForDirection(direction, state, active, flash)` — apply a bulb to every light on that approach
+- `clearStatesForDirection(direction)` — all-red (or off) for one approach
 
 ## Example: Two-way cycle (CC)
 
@@ -64,6 +72,32 @@ local card = peripheral.wrap("left")
 card.queueNorthSouthPed()
 ```
 
+## Example: Four-way cycle by approach (OC)
+
+```lua
+local component = require("component")
+local card = component.traffic_light_card
+
+local function allRed(seconds)
+  for _, dir in ipairs(card.listDirections()) do
+    local ok, err = card.clearStatesForDirection(dir)
+    if not ok then error(err) end
+    ok, err = card.setStateForDirection(dir, "Red", true, false)
+    if not ok then error(err) end
+  end
+  os.sleep(seconds or 2)
+end
+
+while true do
+  for _, dir in ipairs(card.listDirections()) do
+    allRed(2)
+    local ok, err = card.setStateForDirection(dir, "Green", true, false)
+    if not ok then error(err) end
+    os.sleep(10)
+  end
+end
+```
+
 ## Example: Sensor-driven hold (OC)
 
 High-level idea:
@@ -86,8 +120,9 @@ local function isAnyTripped()
   return false
 end
 
--- You still need to decide which paired light(s) you are controlling
+-- You still need to decide which approach direction(s) you are controlling
 -- and which bulb/state strings you want to use.
+-- Tip: use setStateForDirection(direction, state, active, flash) to target one approach.
 ```
 
 ## Notes

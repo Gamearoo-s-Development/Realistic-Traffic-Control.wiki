@@ -66,5 +66,6 @@ If you use OpenComputers automation, the `traffic_light_card` component supports
 - Pairing sensors to the card: `pairSensor(...)`
 - Listing sensors: `listSensors()`
 - Querying sensor state: `isSensorTripped(...)`
+- Controlling lights by approach direction: `listDirections()`, `setStateForDirection(...)`, etc.
 
 See: [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights)

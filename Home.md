@@ -15,6 +15,8 @@
 
 [Blocks and Items](Blocks-and-Items)
 
+[Traffic Light Frames](Traffic-Light-Frames)
+
 [Traffic Light Control Box Options](Traffic-Light-Control-Box)
 
 [Sensors Guide](Sensors-Guide)

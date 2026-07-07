@@ -13,7 +13,9 @@ This is a quick reference for **what each block/item is** and where it fits.
 - `traffic_light_6`, `traffic_light_7`, `traffic_light_8`
 - `traffic_light_doghouse`
 
-These are the placeable traffic light blocks. Most traffic light variants are built/modified using **frames** + **bulbs** items.
+These are the placeable traffic light blocks. Most traffic light variants are built using **frames** + **bulbs** items.
+
+Frame GUI, approach facing, and placement: [Traffic-Light-Frames](Traffic-Light-Frames)
 
 ### Control + logic
 
@@ -53,6 +55,7 @@ These are the placeable traffic light blocks. Most traffic light variants are bu
 ### Tools
 
 - `screwdriver`
+  - Rotates RTC blocks. **Sneak + use** on a placed traffic light to cycle **approach facing** (`Auto` → `N` → `S` → `E` → `W`). See [Traffic-Light-Frames](Traffic-Light-Frames).
 - `wire_cutter`
 - `cover_hook`
 - `crossing_relay_tuner`
@@ -60,7 +63,7 @@ These are the placeable traffic light blocks. Most traffic light variants are bu
 ### Traffic light building parts
 
 - Bulbs: `traffic_light_bulb`
-- Frames:
+- Frames — see [Traffic-Light-Frames](Traffic-Light-Frames) for GUI options, approach facing, and variants:
   - `traffic_light_frame`, `traffic_light_hoz_frame`
   - `traffic_light_1_frame`, `traffic_light_2_frame`, `traffic_light_2_hoz_frame`
   - `traffic_light_4_frame`, `traffic_light_4_hoz_frame`

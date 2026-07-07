@@ -84,10 +84,21 @@ print(card.isNorthSouthPedQueued())
 ```
 
 ### `listPedButtons()`
-Returns two arrays of paired pedestrian button positions: North/South first, then West/East.
+Returns a table of paired pedestrian button positions grouped by axis:
+
+- `northSouth` — buttons paired for the North/South pedestrian phase
+- `westEast` — buttons paired for the West/East pedestrian phase
+
+Each entry is a `BlockPos{...}` string (same format as `listTrafficLights()`).
 
 ```lua
-local nsButtons, weButtons = card.listPedButtons()
+local buttons = card.listPedButtons()
+for _, pos in ipairs(buttons.northSouth) do
+  print("NS button:", pos)
+end
+for _, pos in ipairs(buttons.westEast) do
+  print("WE button:", pos)
+end
 ```
 
 ## Examples

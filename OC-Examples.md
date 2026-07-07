@@ -27,6 +27,51 @@ for name, _ in pairs(card.states) do
 end
 ```
 
+## Example: List approach directions and paired lights
+
+```lua
+local component = require("component")
+local card = component.traffic_light_card
+
+for _, dir in ipairs(card.listDirections()) do
+  print("direction:", dir)
+end
+
+for _, light in ipairs(card.listPairedLights()) do
+  print(light.x, light.y, light.z, light.direction)
+end
+```
+
+## Example: Set all lights on one approach to steady red
+
+```lua
+local component = require("component")
+local card = component.traffic_light_card
+
+local ok, err = card.clearStatesForDirection("north")
+if not ok then error(err) end
+
+ok, err = card.setStateForDirection("north", "Red", true, false)
+if not ok then error(err) end
+```
+
+## Example: Read bulb states for one approach
+
+```lua
+local component = require("component")
+local card = component.traffic_light_card
+
+local ok, statesById = card.getStatesForDirection("west")
+if not ok then error(statesById) end
+
+for id, states in pairs(statesById) do
+  print("light id:", id)
+  for name, info in pairs(states) do
+    print("  ", name, info.active, info.flash)
+  end
+end
+```
+
 ## Example: Set all paired lights to steady red
 
 ```lua
@@ -108,3 +153,4 @@ print(ok, msg)
 
 - Some methods draw energy; see the **Power Usage** section in [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights).
 - State names are strict. Prefer `card.states` over guessing.
+- For intersections with multiple heads per approach, prefer `listDirections()` / `setStateForDirection(...)` over looping every light ID.
