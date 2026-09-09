@@ -33,7 +33,7 @@ Press to request a walk phase on paired control boxes.
 ## Signs and boards
 
 **Sign / Street sign**  
-Normal road signs (including custom sign packs).
+Normal road signs (including custom sign packs). On **1.21.1 (4.2.0+)**, click a sign onto a compatible pole face to mount it—see [Traffic-Light-Frames](Traffic-Light-Frames).
 
 **Digital sign**  
 Electronic display sign. Often driven by a Digital Sign Controller or OpenComputers.
@@ -47,6 +47,8 @@ Larger board with text, arrows, caution, schedules/pages, and linking built into
 ## Poles and street furniture
 
 Poles (metal, wood, plus, T, D, DH, C, H, CH, U-T, horizontal), wire anchors, cones, channelizers, drums, Type 3 barriers, concrete barriers, street lights, light sources.
+
+On **1.21.1 (4.2.0+)**, frames and signs can auto-mount to pole faces. Horizontal poles do not support angled placement yet. Details: [Traffic-Light-Frames](Traffic-Light-Frames).
 
 ## Railroad crossing
 

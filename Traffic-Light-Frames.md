@@ -62,11 +62,25 @@ Without sneaking, the screwdriver still **rotates** the block like usual.
 
 ## How to place the light
 
+### Normal placement
+
 Right-click a block face with the finished frame (same as placing any block).
 
-- The light faces based on the direction you’re looking.
+- The light faces based on the direction you’re looking (unless you set Facing in the menu).
 - Bulbs, Flash settings, and Facing all carry over.
 - The frame is used up.
+
+### Mount to a pole face (1.21.1 / 4.2.0+)
+
+On **Minecraft 1.21.1**, you can click a finished **frame** or a **sign** onto the **side of a compatible pole**. It attaches to that face automatically—much easier for rotated poles and angled setups.
+
+- The piece sits on the clicked face and follows the pole’s angle.
+- Turning the pole with a **screwdriver** can turn the mounted pieces together as one assembly.
+- Create Ponders (with Create installed) also demonstrate mounting — see [Create-Integration](Create-Integration).
+
+**Note:** **Horizontal poles** do **not** currently support angled placement the same way. Angle support for horizontal poles may come later.
+
+This mounting behavior is a **1.21.1** feature. The **1.12.2** build does not get new placement features going forward.
 
 ## Frame types
 

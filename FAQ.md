@@ -12,10 +12,10 @@ Details: [Configuration](Configuration)
 
 | Minecraft | Status | Current RTC version |
 |-----------|--------|---------------------|
-| **1.12.2** + Forge | Stable | **4.1.2** |
-| **1.21.1** + NeoForge | **Alpha** | **4.1.3** |
+| **1.12.2** + Forge | Stable — bug fixes only | **4.1.2** |
+| **1.21.1** + NeoForge | **Beta** | **4.2.0** |
 
-Version numbers can differ. **4.1.3** was **1.21.1-only**. Details: [Version-Info](Version-Info).
+Version numbers can differ. **4.2.0** is **1.21.1-only**. Details: [Version-Info](Version-Info).
 
 ## Do I need OpenComputers or ComputerCraft?
 
@@ -23,11 +23,17 @@ No. They’re optional. Overview: [Integrations](Integrations).
 
 ## Should I use 1.21.1?
 
-Only if you’re okay with an **Alpha** build. Features are largely there; polish and testing continue. Everyday or busy public servers should stick with **1.12.2 (4.1.2)** for now. Full 1.21.1 release is targeted for early 2027 (then RTC **5.0.0**).
+Yes if you want new features (pole mounting, Create Ponders, Power Grid, and so on). It is **Beta**—features are largely there; polish continues. Full release is targeted for early 2027 (then RTC **5.0.0**).
 
-## Why does my friend have 4.1.3 and I have 4.1.2?
+**1.12.2** is still fine for older packs, but it no longer gets new features—only bug fixes.
 
-They’re probably on different Minecraft versions. **1.12.2** is on **4.1.2**; **1.21.1** is on **4.1.3**. Updates don’t always ship for both Minecraft versions together.
+## Why does my friend have 4.2.0 and I have 4.1.2?
+
+They’re on different Minecraft versions. **1.12.2** is on **4.1.2**; **1.21.1** is on **4.2.0**. Updates don’t always ship for both together.
+
+## Where is 4.2.0 on CurseForge?
+
+New uploads can sit in CurseForge review. If you don’t see **4.2.0** there yet, download it from [Modrinth](https://modrinth.com/mod/realistic-traffic-control).
 
 ## Where do custom sign packs go?
 

@@ -6,14 +6,14 @@ It runs on **Minecraft 1.12.2 (Forge)** and **Minecraft 1.21.1 (NeoForge)**, wit
 
 | Minecraft | Loader | Status | Current RTC version |
 |-----------|--------|--------|---------------------|
-| **1.12.2** | Forge | **Stable** (recommended) | **4.1.2** |
-| **1.21.1** | NeoForge | **Alpha** | **4.1.3** |
+| **1.12.2** | Forge | **Stable** — bug fixes only (no new features) | **4.1.2** |
+| **1.21.1** | NeoForge | **Beta** — active development | **4.2.0** |
 
-Version numbers can differ between Minecraft versions. **4.1.3** was a **1.21.1-only** update; later releases may also ship for only one Minecraft version. Details: [Version-Info](Version-Info).
+Version numbers can differ. **4.2.0** is a **1.21.1-only** release. Details: [Version-Info](Version-Info).
 
-**1.21.1 is Alpha.** The big features are already in; Alpha means more testing and polish. Full 1.21.1 release is targeted for **early 2027**, then RTC **5.0.0**. That date may change.
+**1.21.1 is Beta.** Major features are available; work continues on testing, polish, and new integrations. Full release is targeted for **early 2027**, then RTC **5.0.0**. That date may change.
 
-Most guides below were written for **1.12.2**. They should mostly apply to **1.21.1**, but expect differences and bugs on alpha.
+New features focus on **1.21.1**. Minecraft **1.12.2** stays available for bug fixes and maintenance only.
 
 ### Features (overview)
 
@@ -25,7 +25,7 @@ Most guides below were written for **1.12.2**. They should mostly apply to **1.2
 - In-game GUIs plus supported scripting integrations
 - Flashing signals, directional timings, automated operation
 - Computer-mod automation where supported
-- On **1.21.1**: [Create Integration](Create-Integration) — trains, recipes, movable traffic lights on contraptions, sensors + Aeronautics; Ponders coming soon
+- On **1.21.1**: pole-face mounting for frames/signs, [Create Integration](Create-Integration) (including Ponders), Power Grid support, movable traffic lights on Create contraptions
 
 ***
 **Links**
@@ -79,3 +79,9 @@ Most guides below were written for **1.12.2**. They should mostly apply to **1.2
 [OpenComputers Integration and Traffic Control Cards](OpenComputers-and-Traffic-Lights)
 
 [ComputerCraft Peripheral Docs](ComputerCraft-Docs)
+
+[Discord](https://discord.gamearoo.dev/)
+
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/realistic-traffic-control)
+
+[Modrinth](https://modrinth.com/mod/realistic-traffic-control)

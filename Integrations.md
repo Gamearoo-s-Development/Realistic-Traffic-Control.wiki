@@ -10,17 +10,20 @@ Realistic Traffic Control works on its own. Extra mods unlock optional features.
 | **OpenComputers** | Optional | Traffic Light Card — script lights, sensors, signs, message boards |
 | **ComputerCraft** | Optional | Control box becomes a `traffic_light_card` peripheral |
 | **Immersive Railroading** | Optional | Trains are seen by crossing relays and shunts (mod **4.1.3+**) |
-| **Create** | Optional (**1.21.1**) | Trains, recipes, movable traffic lights on contraptions, sensors + Aeronautics — full guide: [Create-Integration](Create-Integration) |
+| **Create** | Optional (**1.21.1**) | Trains, recipes, movable traffic lights, sensors + Aeronautics, **Create Ponders** — [Create-Integration](Create-Integration) |
+| **Power Grid** | Optional (**1.21.1**) | RTC can use Power Grid for powered infrastructure |
 | Vehicle mods (Immersive Vehicles, etc.) | Optional | Cars trip traffic sensors if listed in config |
 
 Minecraft versions and loaders: see [Version-Info](Version-Info).
 
 | Minecraft | Loader | Status |
 |-----------|--------|--------|
-| **1.12.2** | Forge 14.23.5.x | Stable |
-| **1.21.1** | NeoForge 21.1.x | **Alpha** |
+| **1.12.2** | Forge 14.23.5.x | Stable — bug fixes / maintenance only |
+| **1.21.1** | NeoForge 21.1.x | **Beta** |
 
-**1.21.1 is Alpha.** Major features are available; Alpha is mainly testing and polish. Computer and train integrations may still change. Current RTC versions: **1.12.2 → 4.1.2**, **1.21.1 → 4.1.3**. See [Version-Info](Version-Info).
+**1.21.1 is Beta.** Major features are available; development continues with testing, polish, and new integrations. Current RTC versions: **1.12.2 → 4.1.2**, **1.21.1 → 4.2.0**. See [Version-Info](Version-Info).
+
+**1.12.2** no longer receives new features. New work focuses on **1.21.1 NeoForge**.
 
 ---
 
@@ -107,9 +110,27 @@ Without Immersive Railroading, crossings still work with other detection methods
 
 ## Create (1.21.1)
 
-Create support (trains, recipes, movable traffic lights on contraptions, sensors + Create Aeronautics, Ponders coming soon) has its own page:
+Create support (trains, recipes, movable traffic lights on contraptions, sensors + Create Aeronautics, and **Create Ponders** in **4.2.0+**) has its own page:
 
 **[Create Integration](Create-Integration)**
+
+---
+
+## Power Grid (1.21.1)
+
+**Install both** Realistic Traffic Control (**4.2.0+**) and **Power Grid** on Minecraft **1.21.1**.
+
+### What unlocks
+
+RTC can integrate with Power Grid so street lights, relays, and other powered pieces fit into more advanced electrical builds.
+
+### How to use
+
+1. Install Power Grid (and any essentials pack you use with it) on server and clients.
+2. Build your Power Grid network as usual.
+3. Place RTC powered blocks (for example street lights or crossing gear that draws power) so they can connect to that network.
+
+Exact wiring depends on Power Grid’s own mechanics—use that mod’s docs for cables and generators. Without Power Grid, RTC still runs; you just won’t get that electrical integration.
 
 ---
 
@@ -147,7 +168,7 @@ Custom packs go in `tc_signpacks/`. See [Making-a-Custom-Sign-Pack](Making-a-Cus
 
 On a dedicated server, install Realistic Traffic Control **and** any integrations you use on **both** the server and every client. Clients missing OpenComputers/ComputerCraft/IR just won’t get those features; missing RTC itself will cause sync problems.
 
-For **1.21.1**, use the **NeoForge** jar and matching NeoForge for 1.21.1. That build is **alpha** — fine for testing, risky as the only build on a busy survival server.
+For **1.21.1**, use the **NeoForge** jar and matching NeoForge for 1.21.1. That build is **Beta** — features are largely there; expect ongoing fixes and polish.
 
 ## Related pages
 
