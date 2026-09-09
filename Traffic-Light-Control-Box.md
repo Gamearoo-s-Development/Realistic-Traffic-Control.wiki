@@ -1,204 +1,195 @@
-# Traffic Light Control Box (GUI Options)
+# Traffic Light Control Box
 
-The **Traffic Light Control Box** is the central controller for RTC traffic lights. Right-click the block to open its GUI.
+The **Traffic Light Control Box** runs your intersection. Right-click it to open the menu.
 
-This page documents every option shown in the control box GUI in **1.12.2**.
+## Manual vs Automatic
 
-## Modes
+You don’t flip a “mode” switch. The box picks the mode based on what’s paired to it:
 
-The control box has two modes:
+| Mode | When you get it |
+|------|------------------|
+| **Manual** | No traffic sensors and no pedestrian buttons paired |
+| **Automatic** | At least one sensor and/or pedestrian button is paired |
 
-### Manual Mode
+### How to pair lights, sensors, and buttons
 
-Manual Mode is used when the control box **does not** have any sensors or pedestrian buttons paired.
+Use the **Tuner** (Crossing Relay Tuner):
 
-- The control box uses **redstone power** as its “state”:
-  - **Powered** = apply the *Active* bulb selections
-  - **Unpowered** = apply the *Inactive* bulb selections
-- Use the **Direction** buttons (`N/S` and `W/E`) to choose which group of lights you are editing.
+1. Right-click the control box with the Tuner to select it.
+2. Right-click a traffic light, sensor, or pedestrian button to link (or unlink) it.
 
-#### Bulb grid (Manual Mode)
+Traffic lights are sorted onto the **N/S** or **W/E** side based on their **approach facing**. Set facing on the [frame](Traffic-Light-Frames), or sneak-click a placed light with the screwdriver.
 
-Each bulb row can be configured for both redstone states:
+---
 
-- **Left column**: bulb is ON when the control box is **powered** (Active)
-- **Right column**: bulb is ON when the control box is **unpowered** (Inactive)
-- The small **F** checkbox next to each column toggles whether that bulb **flashes** in that state.
+## Manual Mode
 
-Tip: the bulb icons in the left side of the GUI represent groups of bulb types (example: the red icon covers solid red and straight-arrow red).
+Use redstone on the control box:
 
-### Automatic Mode
+- **Powered** → “active” bulb settings
+- **Unpowered** → “inactive” bulb settings
 
-Automatic Mode is used when the control box has **traffic sensors and/or pedestrian buttons paired**.
+Use **N/S** and **W/E** to pick which group of lights you’re editing.
 
-- The controller automatically alternates between **N/S** and **E/W** right-of-way.
-- The **Direction** buttons (`N/S` and `W/E`) choose which set of timings you are editing.
-  - Several timing fields are stored separately for **N/S** vs **E/W**.
-- Click **Advanced** to open per-approach movement settings and system toggles (night flash, split direction, HAWK, etc.).
+### Bulb grid
 
-## Automatic Mode timing fields
+Each row is a bulb type (or a group that shares an icon).
 
-All values are in **seconds**.
+- Left column: on when the box is powered
+- Right column: on when the box is unpowered
+- Small **F** next to a column: flash in that state
 
-### Green Minimum
+Tip: one icon can cover more than one related bulb (for example solid red and straight red arrow).
 
-Label in GUI: `Green Minimum (0 = always use Max; otherwise used if no sensors trip)`
+---
 
-- If set to **0**, the controller always uses **Green Max** for the straight-green time.
-- If set to **> 0**, this value is used as the straight-green time when **no sensors** are requesting service.
+## Automatic Mode
 
-### Green Max
+The box cycles right-of-way between **N/S** and **W/E**.
 
-- Maximum straight-green duration for the selected axis (`N/S` or `W/E`).
-- Used when sensor demand exists (or when Green Minimum is 0).
+- **N/S** / **W/E** buttons pick which timing set you’re editing (many times are stored separately per axis).
+- **Advanced** opens per-direction movement settings and system toggles.
 
-### Yellow Time
+Times are in **seconds**.
 
-- How long the selected axis shows steady **yellow** when ending green.
+### Timing fields
 
-### Red Time
+**Green Minimum**  
+Label: `Green Minimum (0 = always use Max; otherwise used if no sensors trip)`
 
-- The **all-red clearance** duration used during the transition before the next movement runs.
+- `0` → always use Green Max for through green
+- Above `0` → use this length when nothing is calling for green
 
-### Left Arrow Min
+**Green Max**  
+Longest through-green for the selected axis when there is demand (or when Minimum is 0).
 
-Label in GUI: `Left Arrow Min (0 = always use Max; otherwise used if no sensors trip)`
+**Yellow Time**  
+Steady yellow when ending green.
 
-- If set to **0**, the controller always uses **Left Arrow Max**.
-- If set to **> 0**, this value is used when no left-demand is present.
+**Red Time**  
+All-red clearance before the next movement.
 
-### Left Arrow Max
+**Left Arrow Min**  
+Same idea as Green Minimum, but for left arrows (`0` = always use Left Arrow Max).
 
-- Maximum duration for protected/permitted left-turn handling on the selected axis.
+**Left Arrow Max**  
+Longest left-turn phase for that axis.
 
-### Cross Time
+**Cross Time**  
+Pedestrian WALK time. Also used by HAWK when HAWK is on.
 
-- Pedestrian **WALK** duration.
-- Also used by the HAWK sequence when HAWK is enabled.
+**Cross Warning Time**  
+Pedestrian don’t-walk / warning time. Also used by HAWK.
 
-### Cross Warning Time
+**Right Arrow**  
+How long right-turn arrows run when right demand (or split logic) calls for them.
 
-- Pedestrian **DON’T WALK / warning** duration.
-- Also used by the HAWK sequence when HAWK is enabled.
-
-### Right Arrow
-
-- Duration used for right-turn arrow handling.
-- Typically relevant when right-turn demand exists (for example, via right-turn sensors), and/or when split-direction logic is allowing a perpendicular right turn.
+---
 
 ## Advanced Options
 
-Open **Advanced** from Automatic Mode to configure per-approach movements and system-wide behavior.
+From Automatic Mode, click **Advanced**.
 
-### Per-approach movement settings
+### Pick a direction
 
-Select an approach (`N`, `S`, `E`, or `W`), then configure that approach independently.
+Buttons **N**, **S**, **E**, **W** select which approach you’re editing. Settings below apply to that approach only.
 
-#### Movement enabled (Straight / Left / Right)
+### Enabled (Straight / Left / Right)
 
-Toggle whether each movement type is served for the selected approach.
+Turn each movement on or off for that approach.
 
-- **ON**: the controller may run that movement during normal operation.
-- **OFF**: that movement is disabled for the approach.
-
-When a movement is **OFF**:
-
-- Sensor demand for that movement is ignored.
-- The controller applies the matching **Idle if OFF** state instead of cycling that movement.
+- **ON** — the box can run that movement.
+- **OFF** — that movement is skipped. Sensor calls for it are ignored, and **Idle if OFF** takes over for those bulbs.
 
 Examples:
 
-- **Right-only** approach: enable **Right** only, disable **Straight** and **Left**.
-- **Straight + left only**: enable **Straight** and **Left**, disable **Right**.
+- Right-turn-only: Right **ON**, Straight and Left **OFF**
+- Through + left only: Straight and Left **ON**, Right **OFF**
 
-#### Idle if OFF (Straight / Left / Right)
+### Shared (Shared Turns)
 
-Controls what bulbs show when a movement is disabled.
+When **ON** for that direction, left, U-turn, and right arrows run together with through green (for that approach only).
 
-- **Red**: hold that movement red (default).
-- **Green**: hold that movement green even while disabled.
+### No Opp R
 
-Use **Idle Green** for movements that should stay permissive while the controller is not actively serving them (for example, a free-flowing right turn).
+Short for “no opposing right.” When **ON**, during this approach’s left phase the box holds back the **opposing** right turn.
 
-#### FYA (Left / Right)
+### Idle if OFF
 
-Per-turn flashing yellow arrow (FYA) behavior. Click to cycle modes:
+Only matters when that movement is **disabled**. (If the movement is ON, the button looks greyed and shows ON.)
 
-| Mode | Label | Behavior |
-|------|-------|----------|
-| **Off** | `Off` | Protected turn only (no permissive flashing yellow arrow). |
-| **On** | `On` | Permissive flashing-yellow arrows whenever controller logic allows. |
-| **Night** | `Night` | Permissive FYA only during the night-flash window; steady red outside night. |
+Click to cycle what the disabled movement shows:
 
-At daybreak, approaches using **Night** FYA run a short solid-yellow transition (based on **Yellow Time**) before holding red, instead of cutting abruptly from flash to red.
+| Label | Meaning |
+|-------|---------|
+| **Arr Red / Arr Grn / Arr Yel** | Arrow red, green, or yellow |
+| **Ball Red / Ball Yel / Ball Grn** | Solid (ball) red, yellow, or green |
 
-> **Note:** Older worlds that used the global **FYA Night Only** toggle are migrated to per-approach FYA settings automatically.
+Straight idle only cycles ball colors. Left/Right idle can use arrows or balls.
 
-### System options
+Example: keep a free right as **Arr Grn** while that movement stays disabled in the cycle.
 
-These toggles are in the **System Options** column of Advanced Options.
+### FYA (Left / Right)
 
-#### Night Flash
+Flashing yellow arrow for left and right, set separately. Click to cycle:
 
-- When **ON**, the controller enters a night-flash state during the configured in-game night window.
-- In night flash, one axis flashes **yellow** and the other flashes **red**.
+| Mode | What it does |
+|------|----------------|
+| **Off** | Protected turn only — no flashing yellow arrow |
+| **On** | Flashing yellow arrow when the logic allows |
+| **Night** | Flashing yellow only during Night Flash hours; red outside night |
 
-In 1.12.2, the default night-flash window is:
+If any approach uses **Night**, at sunrise the box does a short yellow step (based on Yellow Time) before locking red, so it doesn’t snap from flash to red.
 
-- Start: `13000` (about **7 PM**)
-- End: `0` (about **5 AM**)
+Older worlds that had a single “FYA Night Only” switch are updated to these per-approach settings automatically.
 
-#### Main Street: North
+### System Options
 
-This selects which axis is treated as the “main street”.
+**Night Flash**  
+During the night window, main street flashes yellow and the cross street flashes red.
 
-- **ON**: North/South is main
-- **OFF**: West/East is main
+Default window in 1.12.2:
 
-Effects:
+- Start: about **7 PM** (time `13000`)
+- End: about **5 AM** (time `0`)
 
-- **Night Flash**: main street flashes yellow; cross street flashes red.
-- **HAWK**: the HAWK sequence runs on the main street axis.
+**Main Street**  
+Toggles between North/South main and West/East main.
 
-#### HAWK
+- Night Flash: main street yellow, other street red
+- HAWK: runs on the main street axis
 
-- Enables the **HAWK beacon** style sequence (flashing yellow → solid yellow → solid red → flashing red) tied to pedestrian activity.
-- Uses **Cross Time** and **Cross Warning Time** as the solid-red and flashing-red portions of the pedestrian stop.
+**HAWK**  
+Pedestrian HAWK sequence (flashing yellow → solid yellow → solid red → flashing red). Uses Cross Time and Cross Warning Time.
 
-#### Split Dir
+**Split Dir**  
+Master switch for split approaches (serve one way of an axis at a time when demand calls for it).
 
-- Enables **split-direction operation** within an axis.
-- When enabled (and the axis is allowed), the controller can serve only **one approach direction at a time** (example: serve **northbound** separately from **southbound**) based on demand.
+**Split NS / Split EW**  
+Only matter if Split Dir is on. Turn split on or off for that axis. If an axis split is off, both directions on that axis still run together.
 
-#### Split NS / Split EW
+**Power-On Flash**  
+When on, the box stays in the startup red/yellow flashing state until you turn this off.
 
-These only matter if **Split Dir** is ON.
+**N / S / E / W** (Approach column)  
+Enable or disable a whole approach.
 
-- **Split NS**: allow split operation on the North/South axis
-- **Split EW**: allow split operation on the West/East axis
+- **OFF** → that approach is forced red; its sensors are ignored  
+- Handy for T-intersections or unfinished sides
 
-If an axis split toggle is OFF, that axis behaves normally (both directions together) even if Split Dir is ON.
+---
 
-#### N / S / E / W
+## Approach facing
 
-Per-approach enable toggles.
+Lights are grouped by approach: north, south, east, west.
 
-- **ON**: that approach is allowed to run normally
-- **OFF**: that approach is treated as disabled and will be forced **red**
+Set it when you build the [frame](Traffic-Light-Frames), or sneak-click a placed light with the screwdriver.
 
-Notes:
-
-- Sensor demand coming from disabled approaches is ignored.
-- This is useful for **T-intersections** or intersections where one approach is not built.
-
-## Approach facing (traffic lights)
-
-The control box groups paired lights by **approach direction** (`north`, `south`, `east`, `west`).
-
-Set approach facing when building a frame, or cycle it on placed lights with **sneak + screwdriver**. Full details: [Traffic-Light-Frames](Traffic-Light-Frames)
+---
 
 ## Related pages
 
-- Sensors and how they affect timing: [Sensors-Guide](Sensors-Guide)
-- Pedestrian button pairing/behavior: [Blocks-and-Items](Blocks-and-Items)
-- OpenComputers / ComputerCraft automation: [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights), [ComputerCraft-Docs](ComputerCraft-Docs)
+- Building lights: [Traffic-Light-Frames](Traffic-Light-Frames)
+- Sensors: [Sensors-Guide](Sensors-Guide)
+- ComputerCraft: [ComputerCraft-Docs](ComputerCraft-Docs)
+- OpenComputers: [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights)

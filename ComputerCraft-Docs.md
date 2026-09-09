@@ -1,107 +1,89 @@
-# `traffic_light_card` Peripheral API (ComputerCraft)
+# ComputerCraft and the Control Box
 
-The `traffic_light_card` is a ComputerCraft peripheral provided by Realistic Traffic Control. It’s exposed by the Traffic Light Control Box when a card is installed.
+If **ComputerCraft** is installed, every **Traffic Light Control Box** can be used as a peripheral named `traffic_light_card`.
 
-## Finding and wrapping the peripheral
+You do **not** put an OpenComputers card in the box for this. Wire or place a computer next to the control box (or use a modem on a side), then wrap the peripheral.
+
+OpenComputers uses a separate **Traffic Light Card item**. That API is different: [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights).
+
+## Connect to the box
 
 ```lua
--- Replace "left" with whatever side your wired modem/peripheral is on.
-print(peripheral.getType("left")) --> "traffic_light_card"
+-- Change "left" to the side your computer/modem sees the box on
+print(peripheral.getType("left"))  -- should print traffic_light_card
 
-local card = peripheral.wrap("left")
+local box = peripheral.wrap("left")
 ```
 
-## Available methods
+## What you can do
 
-### `listBlockPos()`
-Returns the position of the control box this peripheral belongs to.
+### List the box position
 
 ```lua
-local pos = card.listBlockPos()
-print(pos) -- "BlockPos{x=123, y=64, z=456}"
+print(box.listBlockPos())
+-- Example: BlockPos{x=123, y=64, z=456}
 ```
 
-### `listTrafficLights()`
-Returns a list of all traffic lights connected to the control box (both NS and WE).
+### List paired traffic lights
 
 ```lua
-local lights = card.listTrafficLights()
--- Example: { "BlockPos{x=124, y=64, z=456}", "BlockPos{x=125, y=64, z=457}" }
+local lights = box.listTrafficLights()
+-- Table of position strings for every light on N/S and W/E
 ```
 
-### `listBulbTypes(posString)`
-Returns the bulb types present on the traffic light at `posString`.
+### See which bulbs a light has
 
 ```lua
-local bulbs = card.listBulbTypes(lights[1])
--- Example: { "Red", "Yellow", "Green", "GreenArrowLeft" }
+local bulbs = box.listBulbTypes(lights[1])
+-- Example: Red, Yellow, Green, GreenArrowLeft
 ```
 
-### `setTrafficLightState(posString, bulbType, on, flash)`
-Sets a bulb state on the traffic light at `posString`.
+Names must match exactly (capitalization matters).
 
-- `posString`: use a value returned from `listTrafficLights()` (e.g. `"BlockPos{x=..., y=..., z=...}"`)
-- `bulbType`: must match an enum name exactly (e.g. `"Red"`, `"GreenArrowLeft"`, `"DontCross"`)
-- `on`: boolean
-- `flash`: boolean
+### Turn a bulb on or off
 
 ```lua
-local ok, err = card.setTrafficLightState(lights[1], "Red", true, false)
+local ok, err = box.setTrafficLightState(lights[1], "Red", true, false)
+-- position, bulb name, on/off, flash
 if not ok then print(err) end
 ```
 
-Returns:
+### Clear a light
 
 ```lua
-true
--- or
-false, "reason"
+box.clearTrafficLightState(lights[1])
 ```
 
-### `clearTrafficLightState(posString)`
-Turns off all bulbs on the specified traffic light.
+Turns all bulbs off on that light.
+
+## Pedestrian helpers
 
 ```lua
-card.clearTrafficLightState(lights[1])
+box.queueNorthSouthPed()
+box.queueWestEastPed()
+
+print(box.isNorthSouthPedQueued())
+print(box.isWestEastPedQueued())
 ```
 
-Returns `true` or `false`.
-
-## Pedestrian queue helpers
-
-### `queueNorthSouthPed()` / `queueWestEastPed()`
-Queues a pedestrian phase on the control box.
+### List ped buttons on the box
 
 ```lua
-card.queueNorthSouthPed()
-```
+local buttons = box.listPedButtons()
+-- buttons.northSouth and buttons.westEast are lists of position strings
 
-### `isNorthSouthPedQueued()` / `isWestEastPedQueued()`
-Returns whether a pedestrian phase is currently queued.
-
-```lua
-print(card.isNorthSouthPedQueued())
-```
-
-### `listPedButtons()`
-Returns a table of paired pedestrian button positions grouped by axis:
-
-- `northSouth` — buttons paired for the North/South pedestrian phase
-- `westEast` — buttons paired for the West/East pedestrian phase
-
-Each entry is a `BlockPos{...}` string (same format as `listTrafficLights()`).
-
-```lua
-local buttons = card.listPedButtons()
 for _, pos in ipairs(buttons.northSouth) do
   print("NS button:", pos)
 end
-for _, pos in ipairs(buttons.westEast) do
-  print("WE button:", pos)
-end
 ```
 
-## Examples
+## Tips
 
-Copy-paste scripts: [CC-Examples](CC-Examples)
+- Pair lights to the box with the **Tuner** first, or `listTrafficLights()` will be empty.
+- ComputerCraft here works **one light at a time**. OpenComputers also has “whole direction at once” helpers.
+- Ready-made scripts: [CC-Examples](CC-Examples)
 
+## Related
+
+- Control box GUI: [Traffic-Light-Control-Box](Traffic-Light-Control-Box)
+- More patterns: [Automation-Cookbook](Automation-Cookbook)

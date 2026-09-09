@@ -1,89 +1,95 @@
 # Traffic Light Frames
 
-Traffic light **frames** are craftable items used to build placeable traffic light blocks. Load bulbs into a frame, configure options in its GUI, then place the frame in the world to create a finished signal head.
+Frames are how you build traffic lights in Realistic Traffic Control.
 
-Bulb item: `traffic_light_bulb` (metadata selects bulb type).
+1. Craft a frame.
+2. Put bulbs in it.
+3. Set facing (optional).
+4. Place the frame in the world.
 
-## Opening the frame GUI
+You need **Traffic Light Bulbs** for the lenses. Different bulb types (red, yellow, green, arrows, walk/don’t walk, and so on) are different variants of the same bulb item.
 
-- **Right-click** while holding a frame in your hand.
+## How to open the frame menu
 
-The GUI shows the frame layout for that variant. Each lit position has one or two bulb slots.
+Hold a frame in your hand and **right-click**.
 
-## Bulb slots
+You’ll see the layout for that frame type, with a slot for each light position.
 
-Each bulb position on the frame has:
+## Putting bulbs in
 
-- **Primary slot** — main bulb for that position.
-- **Secondary slot** — optional second bulb for the same position (offset to the right in the GUI).
+Each light position has:
 
-When the light is placed, both bulbs are saved on the block. The controller and automation APIs treat either bulb as valid for that slot when setting states.
+- A **main bulb slot**
+- A **second bulb slot** next to it (optional)
 
-Empty slots are allowed; unfilled positions simply have no bulb installed.
+Use the second slot if you want two different lenses in the same spot (for example a green ball and a green arrow that share a housing). You can leave slots empty if that position doesn’t need a bulb.
 
-## Allow Flash
+## Flash checkbox
 
-Each filled bulb position has an **Allow Flash** checkbox (shown next to the slot when a bulb is installed).
+When a bulb is installed, a **Flash** checkbox appears next to that position.
 
-- **Checked** (default): that position may flash when the controller or automation requests it.
-- **Unchecked**: flash requests for bulbs in that position are ignored.
+- Checked (default): that lens is allowed to flash when the control box or a computer asks it to.
+- Unchecked: that lens stays steady. Flash requests are ignored for that position.
 
-This is useful when a physical lens should only ever be steady on or off.
+Useful if a real-world lens would never flash.
 
-## Approach facing
+## Facing (which way the light “serves”)
 
-At the top of the frame GUI, use the **Facing** buttons to set which approach direction the signal serves:
+At the top of the frame menu you’ll see **Facing:** with buttons:
 
-| Button | Meaning |
-|--------|---------|
-| **Auto** | Derive direction from block rotation when placed (default). |
-| **N / S / E / W** | Force a specific approach direction. |
+| Button | What it means |
+|--------|----------------|
+| **Auto** | Figure it out from which way the block is rotated when you place it (default). |
+| **N / S / E / W** | Force north, south, east, or west. |
 
-Approach facing affects:
+This is the **approach** the signal is for — the direction traffic is coming from when looking at that light.
 
-- How the **Traffic Light Control Box** groups and serves the light.
-- OpenComputers direction APIs (`listDirections()`, `setStateForDirection(...)`, etc.).
-- Whether the light is paired as **N/S** or **W/E** when using the **Crossing Relay Tuner** on a control box.
+It matters for:
 
-The current setting is shown on the frame item tooltip (`Approach: Auto (from rotation)` or `Approach: North`, etc.).
+- How the **Traffic Light Control Box** groups lights
+- Which side (N/S or W/E) the light pairs to when you use the **Tuner**
+- OpenComputers scripts that control lights by direction (`north`, `south`, and so on)
 
-### Changing approach on a placed light
+Hover the frame item to see the current setting, like `Approach: Auto (from rotation)` or `Approach: North`.
 
-**Sneak + use** a traffic light block with the **screwdriver** to cycle approach facing:
+### Already placed a light? Change facing with the screwdriver
 
-`Auto` → `North` → `South` → `East` → `West` → `Auto`
+1. Hold a **Screwdriver**.
+2. **Sneak** and right-click the traffic light.
+3. Facing cycles: Auto → North → South → East → West → Auto.
 
-Normal screwdriver use (without sneaking) still rotates the block as before.
+Without sneaking, the screwdriver still **rotates** the block like usual.
 
-## Placing a frame
+## How to place the light
 
-- **Use** the frame on a block (same as placing any block).
-- The traffic light is placed facing based on your view angle.
-- Bulb layout, **Allow Flash** settings, and **approach facing** are copied to the placed block.
-- The frame item is consumed.
+Right-click a block face with the finished frame (same as placing any block).
 
-## Frame variants
+- The light faces based on the direction you’re looking.
+- Bulbs, Flash settings, and Facing all carry over.
+- The frame is used up.
 
-| Item | Type label | Bulb positions |
-|------|------------|----------------|
-| `traffic_light_1_frame` | Standard | 1 |
-| `traffic_light_2_frame` | Standard | 2 |
-| `traffic_light_4_frame` | Standard | 4 |
-| `traffic_light_5_frame` | Standard | 5 |
-| `traffic_light_frame` | Standard | 3 |
-| `traffic_light_2_hoz_frame` | Horizontal | 2 |
-| `traffic_light_4_hoz_frame` | Horizontal | 4 |
-| `traffic_light_5_hoz_frame` | Horizontal | 5 |
-| `traffic_light_hoz_frame` | Horizontal | 3 |
-| `traffic_light_6_frame` | T | 4 |
-| `traffic_light_7_frame` | HAWK Beacon | 3 |
-| `traffic_light_8_frame` | Upside-down T | 4 |
-| `traffic_light_doghouse_frame` | Doghouse | 5 |
+## Frame types
 
-Each frame places its matching traffic light block (for example, `traffic_light_5_frame` → `traffic_light_5`).
+| Frame | Style | How many lens positions |
+|-------|--------|-------------------------|
+| 1-light frame | Standard | 1 |
+| 2-light frame | Standard | 2 |
+| 3-light frame | Standard | 3 |
+| 4-light frame | Standard | 4 |
+| 5-light frame | Standard | 5 |
+| 2-light horizontal | Horizontal | 2 |
+| 3-light horizontal | Horizontal | 3 |
+| 4-light horizontal | Horizontal | 4 |
+| 5-light horizontal | Horizontal | 5 |
+| T-shaped frame | T | 4 |
+| Upside-down T frame | Upside-down T | 4 |
+| HAWK beacon frame | HAWK Beacon | 3 |
+| Doghouse frame | Doghouse | 5 |
 
-## Related pages
+Pick the frame that matches the signal head you want. Each one places its matching traffic light block.
 
-- Control box behavior: [Traffic-Light-Control-Box](Traffic-Light-Control-Box)
-- Block/item quick reference: [Blocks-and-Items](Blocks-and-Items)
-- OpenComputers direction APIs: [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights)
+## Next steps
+
+- Pair lights to a control box: [Installation-and-Setup](Installation-and-Setup)
+- Control box options: [Traffic-Light-Control-Box](Traffic-Light-Control-Box)
+- Item list: [Blocks-and-Items](Blocks-and-Items)

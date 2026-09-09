@@ -1,71 +1,65 @@
 # Sensors Guide
 
-Realistic Traffic Control includes multiple ways to detect entities/vehicles.
+Ways to detect cars, trains, players, and other entities so your lights can react.
 
-## Traffic sensor blocks
+## Pairing sensors to a control box
 
-Blocks:
+1. Hold the **Tuner**.
+2. Right-click the **Traffic Light Control Box**.
+3. Right-click the sensor (or pedestrian button) to link it.
+4. Click again to unlink.
 
-- `traffic_sensor_left`
-- `traffic_sensor_straight`
-- `traffic_sensor_right`
+Once a sensor or ped button is linked, the control box switches to **Automatic Mode**. See [Traffic-Light-Control-Box](Traffic-Light-Control-Box).
 
-These are placeable sensor blocks (directional) intended to represent lane sensors.
+## Traffic sensors (left / straight / right)
 
-### Configuration that affects sensor detection
+Place these on the road like lane detectors. Face them the way traffic approaches.
+
+They look for entities in a volume above/around the block. What counts as a “hit” is controlled in config.
+
+### Config you’ll care about
 
 In `config/realistictrafficcontrol.cfg`:
 
-- `traffic_lights.sensorScanHeight`
-  - How far up (in blocks) sensors should scan for entities.
-  - Default: `5`
-- `traffic_lights.sensorClasses`
-  - List of entity class names that should trip sensors.
-  - Default includes several common vehicle-mod entity classes (plus some vanilla mobs).
+**sensorScanHeight** (under traffic lights)  
+How many blocks upward the sensor checks. Default is `5`.
 
-See: [Configuration](Configuration)
+**sensorClasses**  
+List of entity types that trip the sensor. The default list already covers several common vehicle mods and some vanilla mobs.
 
-### How to add a new vehicle mod
+See [Configuration](Configuration).
 
-1. Reproduce the scenario in-game (spawn/drive the vehicle).
-2. Identify the entity’s Java class name.
-3. Add the full class name to `traffic_lights.sensorClasses`.
-4. Reload config or restart.
+### Adding another vehicle mod
 
-If you don’t know the class name, a common approach is to use a dev/logging tool or a small script/modpack utility to print `entity.getClass().getName()`.
+If a mod’s cars don’t trip sensors:
 
-## Redstone sensor block
+1. Drive or spawn the vehicle.
+2. Find its entity class name (ask the mod author, check their docs, or use a helper that prints entity class names).
+3. Add that full name to `sensorClasses`.
+4. Run `/realistictrafficcontrol configreload` or restart.
 
-Block:
+## Redstone sensor
 
-- `redstone_sensor`
+A simple detector that outputs **redstone 15** when something is in its scan box.
 
-Behavior:
+- Updates every few ticks.
+- Scan area is roughly a tall box around the block (about 1 block out sideways, several blocks up and down).
 
-- Outputs weak redstone power **15** when any entity is detected in its scan box.
-- Updates its state about every **5 ticks**.
-- Scan volume is a 3×13×3-ish box around the block (roughly 1 block out horizontally, 6 down, 7 up).
-
-Use this when you want simple vanilla-redstone integration.
+Use this when you want vanilla redstone, not the control box automator.
 
 ## Pedestrian button
 
-Block:
+Press it to request a walk phase on any control boxes it’s paired to.
 
-- `pedestrian_button`
+Pair it with the Tuner the same way as sensors. Missing control boxes get cleaned up automatically.
 
-Behavior:
+## Using sensors from OpenComputers
 
-- When pressed, queues a pedestrian phase on any paired control boxes.
-- Pairing is stored on the button’s tile entity; if a paired control box is missing it is cleaned up.
+With a Traffic Light Card in a computer you can:
 
-## OpenComputers sensor access
+- Pair sensors to the card (`pairSensor`)
+- List them (`listSensors`)
+- Check if one is tripped (`isSensorTripped`)
+- Drive lights by direction (`listDirections`, `setStateForDirection`, …)
 
-If you use OpenComputers automation, the `traffic_light_card` component supports:
-
-- Pairing sensors to the card: `pairSensor(...)`
-- Listing sensors: `listSensors()`
-- Querying sensor state: `isSensorTripped(...)`
-- Controlling lights by approach direction: `listDirections()`, `setStateForDirection(...)`, etc.
-
-See: [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights)
+Full list: [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights)

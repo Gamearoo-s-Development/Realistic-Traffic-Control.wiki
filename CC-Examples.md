@@ -1,8 +1,8 @@
-# ComputerCraft Examples (RTC)
+# ComputerCraft Examples
 
-These examples use the **ComputerCraft peripheral** `traffic_light_card` exposed by the **Traffic Light Control Box** (with a card installed).
+These scripts talk to a **Traffic Light Control Box** as the `traffic_light_card` peripheral (ComputerCraft). Pair lights to the box with the Tuner first.
 
-API reference: [ComputerCraft-Docs](ComputerCraft-Docs)
+Method list: [ComputerCraft-Docs](ComputerCraft-Docs)
 
 ## Setup / quick sanity check
 

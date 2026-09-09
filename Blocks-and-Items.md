@@ -1,82 +1,84 @@
-# Blocks & Items Overview
+# Blocks and Items
 
-This is a quick reference for **what each block/item is** and where it fits.
+Quick list of what things are and where to read more.
 
-## Blocks
+## Traffic lights
 
-### Traffic lights
+Placeable signal heads (built from frames + bulbs):
 
-- `traffic_light`, `traffic_light_hoz`
-- `traffic_light_1`, `traffic_light_2`, `traffic_light_2_hoz`
-- `traffic_light_4`, `traffic_light_4_hoz`
-- `traffic_light_5`, `traffic_light_5_hoz`, `traffic_light_5_upper`
-- `traffic_light_6`, `traffic_light_7`, `traffic_light_8`
-- `traffic_light_doghouse`
+- Standard and horizontal: 1, 2, 3, 4, 5 light, plus doghouse
+- Special shapes: T, upside-down T, HAWK beacon
 
-These are the placeable traffic light blocks. Most traffic light variants are built using **frames** + **bulbs** items.
+How to build them: [Traffic-Light-Frames](Traffic-Light-Frames)
 
-Frame GUI, approach facing, and placement: [Traffic-Light-Frames](Traffic-Light-Frames)
+## Control and detection
 
-### Control + logic
+**Traffic Light Control Box**  
+Runs the intersection. Right-click for the menu.  
+Guide: [Traffic-Light-Control-Box](Traffic-Light-Control-Box)
 
-- `traffic_light_control_box`
-  - Central controller block.
-  - Opens a GUI when right-clicked.
-  - GUI options: [Traffic-Light-Control-Box](Traffic-Light-Control-Box)
-  - Exposes ComputerCraft peripheral `traffic_light_card` when CC is present (see [ComputerCraft-Docs](ComputerCraft-Docs)).
-  - Example scripts: [CC-Examples](CC-Examples), [OC-Examples](OC-Examples)
+With ComputerCraft installed, the box also acts as a `traffic_light_card` peripheral.  
+See [ComputerCraft-Docs](ComputerCraft-Docs).
 
-### Sensors + pedestrian
+**Traffic sensors** (left / straight / right)  
+Detect vehicles (and other entities you list in config). Pair them to a control box with the Tuner for Automatic Mode.  
+See [Sensors-Guide](Sensors-Guide) and [Configuration](Configuration).
 
-- `traffic_sensor_left`, `traffic_sensor_straight`, `traffic_sensor_right`
-  - Placeable sensor blocks intended for vehicle/entity detection (exact logic depends on automation/integration).
-  - Configuration: `traffic_lights.sensorScanHeight` and `traffic_lights.sensorClasses` (see [Configuration](Configuration)).
-- `redstone_sensor`
-  - Emits redstone (15) when any entities are detected in its scan volume.
-- `pedestrian_button`
-  - Plays a sound when pressed.
-  - Can queue pedestrian phases on paired control boxes.
+**Redstone sensor**  
+Puts out redstone strength 15 when something is in its scan area. Simple redstone hookup.
 
-### Poles, signs, and street furniture
+**Pedestrian button**  
+Press to request a walk phase on paired control boxes.
 
-- Poles: `pole`, `wood_pole`, `plus_pole`, `t_pole`, `d_pole`, `dh_pole`, `c_pole`, `h_pole`, `ch_pole`, `u_t_pole`, `horizontal_pole`
-- Anchoring: `wire_anchor`
-- Signs: `sign`, `street_sign`
-- Workzone: `cone`, `channelizer`, `drum`
-- Barriers: `type_3_barrier`, `type_3_barrier_right`, `concrete_barrier`
-- Lighting: `street_light_single`, `street_light_double`, `light_source`
+## Signs and boards
 
-### Railroad crossing
+**Sign / Street sign**  
+Normal road signs (including custom sign packs).
 
-- `crossing_gate_base`
+**Digital sign**  
+Electronic display sign. Often driven by a Digital Sign Controller or OpenComputers.
 
-## Items
+**Digital Sign Controller**  
+Links to digital signs and sets what they show.
 
-### Tools
+**Message board**  
+Larger board with text, arrows, caution, schedules/pages, and linking built into the block.
 
-- `screwdriver`
-  - Rotates RTC blocks. **Sneak + use** on a placed traffic light to cycle **approach facing** (`Auto` → `N` → `S` → `E` → `W`). See [Traffic-Light-Frames](Traffic-Light-Frames).
-- `wire_cutter`
-- `cover_hook`
-- `crossing_relay_tuner`
+## Poles and street furniture
 
-### Traffic light building parts
+Poles (metal, wood, plus, T, D, DH, C, H, CH, U-T, horizontal), wire anchors, cones, channelizers, drums, Type 3 barriers, concrete barriers, street lights, light sources.
 
-- Bulbs: `traffic_light_bulb`
-- Frames — see [Traffic-Light-Frames](Traffic-Light-Frames) for GUI options, approach facing, and variants:
-  - `traffic_light_frame`, `traffic_light_hoz_frame`
-  - `traffic_light_1_frame`, `traffic_light_2_frame`, `traffic_light_2_hoz_frame`
-  - `traffic_light_4_frame`, `traffic_light_4_hoz_frame`
-  - `traffic_light_5_frame`, `traffic_light_5_hoz_frame`, `traffic_light_doghouse_frame`
-  - `traffic_light_6_frame`, `traffic_light_7_frame`, `traffic_light_8_frame`
+## Railroad crossing
 
-### Automation/integration
+Crossing gate bases and related crossing equipment (gates, lamps, bells, overheads, shunts, wig-wags, and so on). Pair crossing gear to a relay with the Tuner where the mod expects it.
 
-- `traffic_light_card`
-  - OpenComputers card (tiered + creative variants) when OpenComputers integration is installed.
-  - Also used for pairing sensors/ped buttons for OC automation (see [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights)).
+## Tools
+
+**Screwdriver**  
+- Click RTC blocks to rotate them.  
+- Sneak-click to rotate the other way.  
+- On a **traffic light**, sneak-click cycles **approach facing** (Auto → N → S → E → W).  
+See [Traffic-Light-Frames](Traffic-Light-Frames).
+
+**Wire cutter / Cover hook**  
+Used with poles, wires, and covers as labeled in-game.
+
+**Tuner (Crossing Relay Tuner)**  
+Select a control box or relay, then click lights, sensors, buttons, or crossing devices to pair or unpair them.
+
+## Building parts
+
+**Traffic Light Bulb** — lenses for frames.  
+**Frames** — see [Traffic-Light-Frames](Traffic-Light-Frames) for every type and the frame menu.
+
+## Computers
+
+**Traffic Light Card** (OpenComputers)  
+Tiered cards you fill with paired lights (and sensors/buttons via the card). Put the card in a computer to script the intersection.  
+See [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights).
 
 ## Next steps
 
-- Sensors & entity detection: [Sensors-Guide](Sensors-Guide)
-- Server configuration and signpacks: [Server-Admin-Guide](Server-Admin-Guide)
+- [Installation-and-Setup](Installation-and-Setup)
+- [Sensors-Guide](Sensors-Guide)
+- [Server-Admin-Guide](Server-Admin-Guide)

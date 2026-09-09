@@ -1,36 +1,38 @@
 # Automation Cookbook
 
-This page provides “recipes” for automating intersections with OpenComputers and/or ComputerCraft.
+Short patterns and sample scripts for OpenComputers and ComputerCraft.
 
-For API details, see:
+Full method lists:
 
 - [OpenComputers-and-Traffic-Lights](OpenComputers-and-Traffic-Lights)
 - [ComputerCraft-Docs](ComputerCraft-Docs)
 
-## Patterns
+## Ideas you can copy
 
-### Pattern: All-red safety phase
+### All-red before green
 
-1. Clear all states.
-2. Set `Red` on.
-3. Wait a short time before switching to a green.
+1. Clear (or set every light red).
+2. Wait a couple of seconds.
+3. Then give green.
 
-(See the scripts in [Examples](Examples).)
+Examples: [Examples](Examples)
 
-### Pattern: Flashing mode
+### Flashing
 
-Many bulbs support a `flash` flag.
+Pass `true` for the flash flag when turning a bulb on.
 
 - ComputerCraft: `setTrafficLightState(pos, bulb, on, flash)`
-- OpenComputers: `setState(..., state, active, flash)` or `setStateForDirection(direction, state, active, flash)`
+- OpenComputers: `setState(...)` or `setStateForDirection(...)`
 
-### Pattern: Control by approach direction (OC)
+### One whole direction (OpenComputers)
 
-When your card has multiple signal heads per approach, use the direction-based API instead of looping every light ID:
+If several heads face the same way, don’t loop every light by hand:
 
-- `listDirections()` — discover which approaches have paired lights
-- `setStateForDirection(direction, state, active, flash)` — apply a bulb to every light on that approach
-- `clearStatesForDirection(direction)` — all-red (or off) for one approach
+- `listDirections()` — which approaches exist on the card
+- `setStateForDirection(direction, state, active, flash)` — set them all
+- `clearStatesForDirection(direction)` — clear that approach
+
+Facing on the frame decides which direction a light counts as.
 
 ## Example: Two-way cycle (CC)
 
